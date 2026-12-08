@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The factor at k=0 is 1. Thus P₀=1 and b(0)=0, while P₁=1+√(-3) and b(1)=1. The case n=0 in the conjecture tests b(1).",
+      "clause": "quadratic-product",
+      "conclusion": "For every n in ℕ, the integer b(3*n+1) is not divisible by 3. The Lean binder is universal and the negated divisibility relation is over ℤ.",
+      "definitions": "Use the quadratic integer ring ℤ√(-3). Finset.range (m + 1) contains exactly 0 through m. Each factor has integer coordinates (1,k). Taking .im selects the coefficient of √(-3), which agrees with Im(P_m)/√3 under √(-3)=i√3. A363411 is the real coordinate.",
+      "dependencies": "The statement uses Mathlib's Zsqrtd, finite products and integer divisibility. Independent Lean compilation confirms that the frozen proposition is definitionally equal to D5.S3.Arith.Congruence.BalaA363412.claim at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "Both the product index m and the assertion index n range over natural numbers including zero. There are no other hypotheses.",
+      "nonvacuity": "An unconditional assertion on a total integer sequence evaluated at every index congruent to 1 modulo 3.",
+      "quantifiers": "The product is defined at every m ∈ ℕ. The assertion is for every n ∈ ℕ.",
+      "scope_and_credit": "This is the complete first FORMULA conjecture of A363412. The second FORMULA clause compares v₃(b(3n)) with v₃(b(3n−1)) at positive n. The A363411 conjecture concerns v₅ of the real coordinate. The prime-type questions have their own scope. Peter Bala proposed the conjecture in 2023. Victor H. Moll's 2012 paper supplies the Gaussian-integer analogy (equation (3.3), Note 5.4 and Conjecture 5.5). TrureTuring proves the exact target in D5.S3.Arith.Congruence.BalaA363412.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor at k=0 is 1. Thus P₀=1 and b(0)=0, while P₁=1+√(-3) and b(1)=1. The case n=0 in the conjecture tests b(1).",
+      "clause": "normalized-imaginary-coordinate",
+      "conclusion": "For every n in ℕ, the integer b(3*n+1) is not divisible by 3. The Lean binder is universal and the negated divisibility relation is over ℤ.",
+      "definitions": "Use the quadratic integer ring ℤ√(-3). Finset.range (m + 1) contains exactly 0 through m. Each factor has integer coordinates (1,k). Taking .im selects the coefficient of √(-3), which agrees with Im(P_m)/√3 under √(-3)=i√3. A363411 is the real coordinate.",
+      "dependencies": "The statement uses Mathlib's Zsqrtd, finite products and integer divisibility. Independent Lean compilation confirms that the frozen proposition is definitionally equal to D5.S3.Arith.Congruence.BalaA363412.claim at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "Both the product index m and the assertion index n range over natural numbers including zero. There are no other hypotheses.",
+      "nonvacuity": "An unconditional assertion on a total integer sequence evaluated at every index congruent to 1 modulo 3.",
+      "quantifiers": "The product is defined at every m ∈ ℕ. The assertion is for every n ∈ ℕ.",
+      "scope_and_credit": "This is the complete first FORMULA conjecture of A363412. The second FORMULA clause compares v₃(b(3n)) with v₃(b(3n−1)) at positive n. The A363411 conjecture concerns v₅ of the real coordinate. The prime-type questions have their own scope. Peter Bala proposed the conjecture in 2023. Victor H. Moll's 2012 paper supplies the Gaussian-integer analogy (equation (3.3), Note 5.4 and Conjecture 5.5). TrureTuring proves the exact target in D5.S3.Arith.Congruence.BalaA363412.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor at k=0 is 1. Thus P₀=1 and b(0)=0, while P₁=1+√(-3) and b(1)=1. The case n=0 in the conjecture tests b(1).",
+      "clause": "all-indices-nondivisibility",
+      "conclusion": "For every n in ℕ, the integer b(3*n+1) is not divisible by 3. The Lean binder is universal and the negated divisibility relation is over ℤ.",
+      "definitions": "Use the quadratic integer ring ℤ√(-3). Finset.range (m + 1) contains exactly 0 through m. Each factor has integer coordinates (1,k). Taking .im selects the coefficient of √(-3), which agrees with Im(P_m)/√3 under √(-3)=i√3. A363411 is the real coordinate.",
+      "dependencies": "The statement uses Mathlib's Zsqrtd, finite products and integer divisibility. Independent Lean compilation confirms that the frozen proposition is definitionally equal to D5.S3.Arith.Congruence.BalaA363412.claim at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "hypotheses": "Both the product index m and the assertion index n range over natural numbers including zero. There are no other hypotheses.",
+      "nonvacuity": "An unconditional assertion on a total integer sequence evaluated at every index congruent to 1 modulo 3.",
+      "quantifiers": "The product is defined at every m ∈ ℕ. The assertion is for every n ∈ ℕ.",
+      "scope_and_credit": "This is the complete first FORMULA conjecture of A363412. The second FORMULA clause compares v₃(b(3n)) with v₃(b(3n−1)) at positive n. The A363411 conjecture concerns v₅ of the real coordinate. The prime-type questions have their own scope. Peter Bala proposed the conjecture in 2023. Victor H. Moll's 2012 paper supplies the Gaussian-integer analogy (equation (3.3), Note 5.4 and Conjecture 5.5). TrureTuring proves the exact target in D5.S3.Arith.Congruence.BalaA363412.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0d2326507f69e952433e71fba1dff1b543ef44d659e2846cbdb37850ec56f89f",
+  "repository": "lean4human/L4H-20261208-090557-2426-bala3634-nondivisibility",
+  "reviewer_operation": "site-review-frggVpCaPEb4msyzDPCT2fhhlXwYv4KtR5GTp_p-vmU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The NAME definition, zero OFFSET and first FORMULA conjecture together supply the complete source statement. The formal product includes both endpoints and the projection gives the normalized imaginary coordinate. Integer nondivisibility by 3 holds at every index 3n+1, including n=0 in the statement. The paired valuation conjecture appears as the following independent clause.",
+  "source_digest": "c2942c85570075ea7a3bf289bd0c4eab3a9cf9b5f5802324b0174811da78f49d",
+  "target_id": "proposition"
+}
