@@ -24,6 +24,30 @@
           "value": "这条猜想指出，在下标模 3 余 1 的整个剩余类上，归一化虚部模 3 都非零。"
         }
       },
+      "review": {
+        "boundary_cases": "The factor at k=0 is 1. Thus P₀=1 and b(0)=0, while P₁=1+√(-3) and b(1)=1. The case n=0 in the conjecture tests b(1).",
+        "correspondence": {
+          "conclusion": "For every n in ℕ, the integer b(3*n+1) is not divisible by 3. The Lean binder is universal and the negated divisibility relation is over ℤ.",
+          "correspondence": "The frozen manuscript, the English and Chinese publication fields, and formal Target.lean identify the same integer coordinate, inclusive product, residue class and universal quantifier.",
+          "definitions": "Use the quadratic integer ring ℤ√(-3). Finset.range (m + 1) contains exactly 0 through m. Each factor has integer coordinates (1,k). Taking .im selects the coefficient of √(-3), which agrees with Im(P_m)/√3 under √(-3)=i√3. A363411 is the real coordinate.",
+          "hypotheses": "Both the product index m and the assertion index n range over natural numbers including zero. There are no other hypotheses.",
+          "reviewer": "site-review-frggVpCaPEb4msyzDPCT2fhhlXwYv4KtR5GTp_p-vmU",
+          "scope": "This is the complete first FORMULA conjecture of A363412. The second FORMULA clause compares v₃(b(3n)) with v₃(b(3n−1)) at positive n. The A363411 conjecture concerns v₅ of the real coordinate. The prime-type questions have their own scope.",
+          "source_statement": "In OEIS A363412 internal revision 19 (27 March 2025), the first FORMULA conjecture reads “3 does not divide a(3*n+1) for all n”. The NAME field defines that a(m) as the imaginary part of the inclusive product from k=0 through m, divided by √3. The offset is 0. The history records Peter Bala inserting the assertion on 4 June 2023 in revision 3."
+        },
+        "dependencies": "The statement uses Mathlib's Zsqrtd, finite products and integer divisibility. Independent Lean compilation confirms that the frozen proposition is definitionally equal to D5.S3.Arith.Congruence.BalaA363412.claim at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "domains": "Indices in ℕ, product in ℤ√(-3), coordinates and divisibility in ℤ.",
+        "evidence": {
+          "audit_sha256": "4280124f668da303d57d84618b199c24b463b48a66ffd082d29ba0f7cd0edf28",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0d2326507f69e952433e71fba1dff1b543ef44d659e2846cbdb37850ec56f89f"
+        },
+        "nonvacuity": "An unconditional assertion on a total integer sequence evaluated at every index congruent to 1 modulo 3.",
+        "preparer": "site-publication-7c5bca5bd19cfc6d111cc547fb7192ae819b3063",
+        "reviewer": "site-review-frggVpCaPEb4msyzDPCT2fhhlXwYv4KtR5GTp_p-vmU",
+        "source_sha256": "c2942c85570075ea7a3bf289bd0c4eab3a9cf9b5f5802324b0174811da78f49d",
+        "target_digest": "270d952096cb39f43a0627deb23bb53824ab45c2a713d10bae3be8867bfe7261"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "7c5bca5bd19cfc6d111cc547fb7192ae819b3063",
         "sha256": "c2942c85570075ea7a3bf289bd0c4eab3a9cf9b5f5802324b0174811da78f49d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "270d952096cb39f43a0627deb23bb53824ab45c2a713d10bae3be8867bfe7261"
     }
   }

@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\[\\prod_{k=0}^{m}(1+k\\sqrt{-3})=a(m)+b(m)\\sqrt{-3},\\qquad a(m),b(m)\\in\\mathbb Z.\\]",
+      "id": "quadratic-product",
+      "lean_fragment": "∏ k ∈ Finset.range (n + 1), (⟨1, (k : ℤ)⟩ : ℤ√(-3))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": " \\(b(m)\\) of \\(\\sqrt{-3}\\) is OEIS A363412, written as \\(a(m)\\) in that entry.",
+      "id": "normalized-imaginary-coordinate",
+      "lean_fragment": "(BalaA363412.product n).im",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that \\(3\\nmid b(3n+1)\\) for every \\(n\\in\\mathbb N=\\{0,1,2,\\ldots\\}\\).",
+      "id": "all-indices-nondivisibility",
+      "lean_fragment": "∀ n : ℕ, ¬ (3 : ℤ) ∣ BalaA363412.b (3 * n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7c5bca5bd19cfc6d111cc547fb7192ae819b3063",
+  "reading": {
+    "en": {
+      "contribution": "Formalizes the inclusive quadratic-integer product and nondivisibility of its √(-3) coordinate throughout that index class.",
+      "credit": "Peter Bala proposed the conjecture in 2023. Victor H. Moll's 2012 paper supplies the Gaussian-integer analogy (equation (3.3), Note 5.4 and Conjecture 5.5). TrureTuring proves the exact target in D5.S3.Arith.Congruence.BalaA363412.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Bala's conjecture singles out the index class 3n+1 where the normalized imaginary coordinate is a unit modulo 3.",
+      "statement": "For each \\(m\\ge 0\\), write the product in \\(\\mathbb Z[\\sqrt{-3}]\\) as\n\n\\[\\prod_{k=0}^{m}(1+k\\sqrt{-3})=a(m)+b(m)\\sqrt{-3},\\qquad a(m),b(m)\\in\\mathbb Z.\\]\n\nThe real coordinate \\(a(m)\\) is OEIS A363411. The coefficient \\(b(m)\\) of \\(\\sqrt{-3}\\) is OEIS A363412, written as \\(a(m)\\) in that entry. Prove that \\(3\\nmid b(3n+1)\\) for every \\(n\\in\\mathbb N=\\{0,1,2,\\ldots\\}\\).",
+      "title": "Bala’s A363412 conjecture that 3 does not divide b(3n+1)"
+    },
+    "zh": {
+      "contribution": "形式化含两端点的二次整数乘积，以及该剩余类上 √(-3) 的系数始终不被 3 整除的命题。",
+      "credit": "Peter Bala 于 2023 年在 OEIS A363412 提出该猜想。Victor H. Moll 研究的高斯整数乘积提供类比。TrureTuring 的固定声明 D5.S3.Arith.Congruence.BalaA363412.result 给出全域 Lean 证明。",
+      "motivation": "Bala 的猜想考察下标模 3 余 1 时归一化虚部的整除性质。",
+      "statement": "对每个 \\(m\\ge 0\\)，将 \\(\\mathbb Z[\\sqrt{-3}]\\) 中的乘积写成\n\n\\[\\prod_{k=0}^{m}(1+k\\sqrt{-3})=a(m)+b(m)\\sqrt{-3},\\qquad a(m),b(m)\\in\\mathbb Z.\\]\n\n实部坐标 \\(a(m)\\) 是 OEIS A363411。\\(\\sqrt{-3}\\) 的系数 \\(b(m)\\) 是 OEIS A363412，该条目将它记作 \\(a(m)\\)。证明对每个 \\(n\\in\\mathbb N=\\{0,1,2,\\ldots\\}\\)，都有 \\(3\\nmid b(3n+1)\\)。",
+      "title": "Bala 的 A363412 猜想：3 不整除 b(3n+1)"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-090557-2426-bala3634-nondivisibility",
+  "review_scope": {
+    "boundary_cases": "The factor at k=0 is 1. Thus P₀=1 and b(0)=0, while P₁=1+√(-3) and b(1)=1. The case n=0 in the conjecture tests b(1).",
+    "correspondence": {
+      "conclusion": "For every n in ℕ, the integer b(3*n+1) is not divisible by 3. The Lean binder is universal and the negated divisibility relation is over ℤ.",
+      "correspondence": "The frozen manuscript, the English and Chinese publication fields, and formal Target.lean identify the same integer coordinate, inclusive product, residue class and universal quantifier.",
+      "definitions": "Use the quadratic integer ring ℤ√(-3). Finset.range (m + 1) contains exactly 0 through m. Each factor has integer coordinates (1,k). Taking .im selects the coefficient of √(-3), which agrees with Im(P_m)/√3 under √(-3)=i√3. A363411 is the real coordinate.",
+      "hypotheses": "Both the product index m and the assertion index n range over natural numbers including zero. There are no other hypotheses.",
+      "reviewer": "site-review-frggVpCaPEb4msyzDPCT2fhhlXwYv4KtR5GTp_p-vmU",
+      "scope": "This is the complete first FORMULA conjecture of A363412. The second FORMULA clause compares v₃(b(3n)) with v₃(b(3n−1)) at positive n. The A363411 conjecture concerns v₅ of the real coordinate. The prime-type questions have their own scope.",
+      "source_statement": "In OEIS A363412 internal revision 19 (27 March 2025), the first FORMULA conjecture reads “3 does not divide a(3*n+1) for all n”. The NAME field defines that a(m) as the imaginary part of the inclusive product from k=0 through m, divided by √3. The offset is 0. The history records Peter Bala inserting the assertion on 4 June 2023 in revision 3."
+    },
+    "dependencies": "The statement uses Mathlib's Zsqrtd, finite products and integer divisibility. Independent Lean compilation confirms that the frozen proposition is definitionally equal to D5.S3.Arith.Congruence.BalaA363412.claim at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "domains": "Indices in ℕ, product in ℤ√(-3), coordinates and divisibility in ℤ.",
+    "nonvacuity": "An unconditional assertion on a total integer sequence evaluated at every index congruent to 1 modulo 3.",
+    "preparer": "site-publication-7c5bca5bd19cfc6d111cc547fb7192ae819b3063",
+    "reviewer": "site-review-frggVpCaPEb4msyzDPCT2fhhlXwYv4KtR5GTp_p-vmU",
+    "source_sha256": "c2942c85570075ea7a3bf289bd0c4eab3a9cf9b5f5802324b0174811da78f49d",
+    "target_digest": "270d952096cb39f43a0627deb23bb53824ab45c2a713d10bae3be8867bfe7261"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A363412, internal revision #19 (27 March 2025), first clause of the FORMULA entry beginning “Conjectures”. The %N entry defines the sequence, and %O gives offset 0.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed this conjecture in OEIS A363412, revision #3. Victor H. Moll’s work on a Gaussian-integer product provides the analogy cited by Bala. The complete Lean proof for every natural index is TrureTuring’s D5.S3.Arith.Congruence.BalaA363412.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "revision": "7c5bca5bd19cfc6d111cc547fb7192ae819b3063",
+    "sha256": "c2942c85570075ea7a3bf289bd0c4eab3a9cf9b5f5802324b0174811da78f49d"
+  },
+  "source_digest": "c2942c85570075ea7a3bf289bd0c4eab3a9cf9b5f5802324b0174811da78f49d",
+  "sources": {
+    "README.md": {
+      "sha256": "c2942c85570075ea7a3bf289bd0c4eab3a9cf9b5f5802324b0174811da78f49d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Zsqrtd.Basic\n\n/-- The product `∏ k = 0, …, n, (1 + k√(-3))` in the quadratic integer ring. -/\ndef BalaA363412.product (n : ℕ) : ℤ√(-3) :=\n  ∏ k ∈ Finset.range (n + 1), (⟨1, (k : ℤ)⟩ : ℤ√(-3))\n\n/-- OEIS A363412 is the coefficient of `√(-3)` in the product. -/\ndef BalaA363412.b (n : ℕ) : ℤ :=\n  (BalaA363412.product n).im\n\n/-- The first FORMULA conjecture of OEIS A363412. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ¬ (3 : ℤ) ∣ BalaA363412.b (3 * n + 1)\n",
+    "state": "preparing",
+    "target_digest": "270d952096cb39f43a0627deb23bb53824ab45c2a713d10bae3be8867bfe7261"
+  },
+  "target_id": "proposition"
+}
